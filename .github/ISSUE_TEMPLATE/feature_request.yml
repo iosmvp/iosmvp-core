@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest an improvement for the open-source Core template
+title: "[feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Feature requests for **MIT Core** only. Native social auth and Pro Cursor workflows are Pro — see [iosmvp.com](https://iosmvp.com).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What pain point does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This belongs in open-source Core (not Pro-only)
+          required: true
+        - label: I am willing to open a PR if the approach is agreed
+          required: false

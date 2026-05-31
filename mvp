@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CMD="${1:-help}"
+
+case "$CMD" in
+  setup)
+    exec "$ROOT_DIR/scripts/setup.sh"
+    ;;
+  deploy)
+    exec "$ROOT_DIR/scripts/deploy.sh"
+    ;;
+  architecture-map)
+    if [[ -f "$ROOT_DIR/scripts/generate-architecture-map.sh" ]]; then
+      exec "$ROOT_DIR/scripts/generate-architecture-map.sh"
+    fi
+    # shellcheck source=scripts/lib/pro-overlay.sh
+    source "$ROOT_DIR/scripts/lib/pro-overlay.sh"
+    overlay="$(pro_overlay_dir)" || {
+      echo "architecture-map is a Pro feature. See PRO_START_HERE.md" >&2
+      exit 1
+    }
+    MVP_ROOT="$ROOT_DIR" exec "$overlay/scripts/generate-architecture-map.sh"
+    ;;
+  configure-ios)
+    exec "$ROOT_DIR/scripts/configure-ios.sh"
+    ;;
+  configure-google)
+    if [[ -f "$ROOT_DIR/scripts/configure-google-signin.sh" ]]; then
+      shift || true
+      exec "$ROOT_DIR/scripts/configure-google-signin.sh" "$@"
+    fi
+    # shellcheck source=scripts/lib/pro-overlay.sh
+    source "$ROOT_DIR/scripts/lib/pro-overlay.sh"
+    overlay="$(pro_overlay_dir)" || {
+      echo "configure-google is a Pro feature (Sign in with Google). See PRO_START_HERE.md" >&2
+      exit 1
+    }
+    if [[ ! -f "$overlay/scripts/configure-google-signin.sh" ]]; then
+      echo "Pro overlay missing configure-google-signin.sh" >&2
+      exit 1
+    fi
+    shift || true
+    MVP_ROOT="$ROOT_DIR" exec "$overlay/scripts/configure-google-signin.sh" "$@"
+    ;;
+  doctor)
+    exec "$ROOT_DIR/scripts/doctor.sh"
+    ;;
+  destroy)
+    exec "$ROOT_DIR/scripts/destroy.sh"
+    ;;
+  install-cursor-rules)
+    exec "$ROOT_DIR/scripts/install-cursor-rules.sh"
+    ;;
+  install-cursor-commands)
+    exec "$ROOT_DIR/scripts/install-cursor-commands.sh"
+    ;;
+  install-cursor)
+    exec "$ROOT_DIR/scripts/install-cursor.sh"
+    ;;
+  generate-amplify-config)
+    exec "$ROOT_DIR/scripts/configure-ios.sh"
+    ;;
+  package)
+    shift || true
+    exec "$ROOT_DIR/scripts/package-template.sh" "$@"
+    ;;
+  help|--help|-h)
+    cat <<EOF
+iOS MVP Starter — SwiftUI + Go Lambda + AWS CDK
+
+Read START_HERE.md first.
+
+Usage:
+  ./mvp setup          Check tools + install dependencies
+  ./mvp deploy         Deploy backend (CDK) + auto-configure iOS
+  ./mvp architecture-map   Pro: refresh system architecture visual
+  ./mvp destroy        Remove MvpBackendStack from AWS (confirmation required)
+  ./mvp doctor         Validate tools, config, and backend health
+  ./mvp install-cursor-rules     Copy cursor-rules/ into .cursor/rules/
+  ./mvp install-cursor-commands  Copy cursor-commands/ into .cursor/commands/
+  ./mvp install-cursor           Install rules + commands (recommended)
+  ./mvp configure-ios  Re-apply API URL from last deploy outputs
+  ./mvp generate-amplify-config  Same as configure-ios (Amplify JSON)
+  ./mvp package        Create downloadable zip in dist/
+
+Quick start:
+  ./mvp setup && ./mvp deploy
+  open ios/mvp-ios.xcodeproj
+EOF
+    ;;
+  *)
+    echo "Unknown command: $CMD" >&2
+    echo "Run: ./mvp help" >&2
+    exit 1
+    ;;
+esac

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: MVP Stack Pro (native Apple/Google auth)
+    url: https://iosmvp.com/#pricing
+    about: Paid Pro overlay — not part of the open-source core repo
+  - name: Security report
+    url: https://github.com/iosmvp/iosmvp-core/blob/main/SECURITY.md
+    about: Report vulnerabilities privately — do not open a public issue

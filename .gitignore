@@ -1,0 +1,15 @@
+.mvp/outputs.json
+.mvp/architecture/
+.env
+.cursor/
+infra/node_modules/
+infra/dist/
+infra/cdk.out/
+backend/bootstrap
+backend/mvp-lambda
+dist/
+.DS_Store
+**/*.xcuserdatad
+*.xcuserstate
+.idea/
+.vscode/

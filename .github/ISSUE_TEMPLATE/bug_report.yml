@@ -1,0 +1,56 @@
+name: Bug report
+description: Something broken in Core (deploy, auth, iOS, API)
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Core only** — Pro issues (Apple/Google social auth) are handled via Pro support.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What did you expect vs what actually happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ./mvp setup
+        2. ./mvp deploy
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Commit or release tag
+      placeholder: main @ abc1234 or v1.0.0
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Deploy / CDK
+        - Cognito / Auth
+        - iOS / Xcode
+        - Go Lambda / API
+        - ./mvp CLI / scripts
+        - Cursor commands
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: macOS 15, Xcode 16, Go 1.24, Node 20, AWS region us-east-1
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Paste `./mvp doctor` or deploy output (redact account IDs if needed)
+      render: shell
