@@ -1,6 +1,8 @@
-# iOS MVP Starter — SwiftUI + Go Lambda + AWS CDK
+# iOS Minimum Viable Product (MVP) Starter — SwiftUI + Go Lambda + AWS CDK
 
-Production-style **SwiftUI + Go Lambda + AWS CDK** starter for indie hackers and agencies. Deploy Cognito auth + API + CRUD to **your** AWS account in one command.
+Production-style **SwiftUI + Go Lambda + AWS CDK** starter kit for indie hackers and agencies building an iOS **Minimum Viable Product (MVP)**.
+
+Note: “MVP” here means **Minimum Viable Product**, not the Model‑View‑Presenter pattern.
 
 **→ Open [`START_HERE.md`](START_HERE.md) first.**
 
