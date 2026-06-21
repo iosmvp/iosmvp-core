@@ -10,7 +10,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/cognitoidentityprovider v1.60.4
 	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.48.0
 	github.com/google/uuid v1.6.0
-	go.uber.org/zap v1.27.0
+	go.uber.org/zap v1.28.0
 )
 
 require (
